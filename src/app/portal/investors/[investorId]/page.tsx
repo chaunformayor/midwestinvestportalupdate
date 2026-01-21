@@ -7,15 +7,19 @@ export const metadata = {
   description: "Investor deal room."
 };
 
-export default function DealRoom({ params }: { params: { investorId: string } }) {
-  const id = params.investorId;
+export default async function DealRoom({
+  params
+}: {
+  params: Promise<{ investorId: string }>;
+}) {
+  const { investorId } = await params;
 
   return (
     <Container>
       <div className="max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight">Deal Room</h1>
         <p className="mt-4 text-lg text-zinc-600">
-          Investor: <span className="font-semibold text-zinc-900">{id}</span>
+          Investor: <span className="font-semibold text-zinc-900">{investorId}</span>
         </p>
         <PortalNav />
       </div>
@@ -33,11 +37,21 @@ export default function DealRoom({ params }: { params: { investorId: string } })
 
       <Section title="Investor-only docs" description="Gated PDFs served through the portal API.">
         <div className="grid gap-3 md:grid-cols-2">
-          <a className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-soft hover:bg-zinc-50" href="/api/portal/file?name=operator-notes.pdf" target="_blank" rel="noreferrer">
+          <a
+            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-soft hover:bg-zinc-50"
+            href="/api/portal/file?name=operator-notes.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
             <div className="font-semibold">Operator Notes (PDF)</div>
             <div className="mt-2 text-sm text-zinc-600">Execution principles and guardrails.</div>
           </a>
-          <a className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-soft hover:bg-zinc-50" href="/api/portal/file?name=capital-intake-checklist.pdf" target="_blank" rel="noreferrer">
+          <a
+            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-soft hover:bg-zinc-50"
+            href="/api/portal/file?name=capital-intake-checklist.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
             <div className="font-semibold">Capital Intake Checklist (PDF)</div>
             <div className="mt-2 text-sm text-zinc-600">What we need to move quickly.</div>
           </a>
